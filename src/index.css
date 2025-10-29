@@ -1,0 +1,773 @@
+@import 'tailwindcss';
+@import "tw-animate-css";
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px; /* Уніфікований offset для кращого позиціонування */
+    font-display: swap;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    font-display: swap;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    background-color: oklch(0.98 0.02 240);
+    color: oklch(0.15 0.08 240);
+    line-height: 1.6;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  
+  /* Remove conflicting scroll behavior from all elements - use only HTML scroll-behavior */
+  /* * {
+    scroll-behavior: smooth;
+  } */
+  
+  /* Optimize for reduced motion users */
+  @media (prefers-reduced-motion: reduce) {
+    html, * {
+      scroll-behavior: auto;
+    }
+    
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  @media (prefers-reduced-motion: no-preference) {
+    html, * {
+      scroll-behavior: smooth;
+    }
+  }
+  
+  /* Essential cursor styles */
+  button, a, [role="button"], .cursor-pointer, .card, .feature-card, .pricing-card, .icon-hover, .button-hover, .faq-item, .faq-text, .hover-lift, .hover-scale {
+    cursor: pointer;
+  }
+  
+  /* Clean mobile-first responsive design */
+  @media (max-width: 768px) {
+    .container {
+      padding: 0 1rem;
+      max-width: 100%;
+    }
+    
+    .hero-section {
+      padding: 3rem 0;
+      text-align: center;
+    }
+    
+    .grid {
+      gap: 1.5rem;
+    }
+    
+    .grid-cols-2,
+    .grid-cols-3 {
+      grid-template-columns: 1fr;
+    }
+    
+    /* Typography scaling */
+    .text-6xl { font-size: 2.5rem; line-height: 1.1; }
+    .text-5xl { font-size: 2.25rem; line-height: 1.1; }
+    .text-4xl { font-size: 2rem; line-height: 1.1; }
+    .text-3xl { font-size: 1.75rem; line-height: 1.2; }
+    .text-2xl { font-size: 1.5rem; line-height: 1.3; }
+    .text-xl { font-size: 1.25rem; line-height: 1.4; }
+    
+    /* Section spacing */
+    section {
+      padding: 3rem 0;
+    }
+    
+    /* Modal responsive design - remove scrolling and optimize for all devices */
+    [data-radix-dialog-content] {
+      width: 95vw !important;
+      max-width: 420px !important;
+      max-height: none !important; /* Remove max-height to prevent scrolling */
+      margin: 1rem !important;
+      padding: 0 !important;
+      border-radius: 0.75rem !important;
+      overflow: visible !important; /* Ensure no scrolling */
+    }
+    
+    /* Prevent body scroll when modal is open */
+    body:has([data-radix-dialog-content]) {
+      overflow: hidden;
+    }
+    
+    /* Form input improvements for mobile */
+    input, textarea, select {
+      min-height: 40px !important;
+      padding: 0.625rem !important;
+      font-size: 16px !important; /* Prevents zoom on iOS */
+      border-radius: 0.375rem !important;
+    }
+    
+    /* Button improvements for mobile */
+    button {
+      min-height: 40px !important;
+      padding: 0.625rem 1rem !important;
+      font-size: 14px !important;
+      border-radius: 0.375rem !important;
+    }
+    
+    /* Label improvements for mobile */
+    label {
+      font-size: 14px !important;
+      font-weight: 500 !important;
+    }
+    
+    /* Checkbox styling for mobile */
+    [role="checkbox"] {
+      width: 18px !important;
+      height: 18px !important;
+      margin-top: 2px !important;
+    }
+    
+    /* Widget positioning */
+    .scroll-to-top {
+      bottom: 5rem;
+      right: 1rem;
+      width: 2.5rem;
+      height: 2.5rem;
+    }
+    
+    /* Footer spacing - more compact */
+    footer {
+      padding: 1.5rem 0 1rem;
+    }
+    
+    footer .grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+      text-align: center;
+    }
+    
+    /* Cards responsive */
+    .card,
+    .feature-card,
+    .pricing-card {
+      max-width: none;
+      margin: 0;
+    }
+    
+    /* Buttons */
+    button {
+      min-height: 44px;
+      padding: 0.75rem 1.5rem;
+    }
+    
+    /* Navigation */
+    .mobile-menu {
+      max-height: 70vh;
+      overflow-y: auto;
+    }
+    
+    /* Form inputs */
+    input,
+    textarea,
+    select {
+      min-height: 44px;
+      padding: 0.75rem;
+    }
+  }
+  
+  /* Optimized unified scrollbar with consistent behavior */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.55 0.22 240);
+    border-radius: 3px;
+    transition: background-color 0.2s ease;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.45 0.22 240);
+  }
+  
+  /* Consistent scrollbar for modal content */
+  .modal-content::-webkit-scrollbar {
+    width: 4px;
+  }
+  
+  .modal-content::-webkit-scrollbar-thumb {
+    background: oklch(0.65 0.18 220);
+    border-radius: 2px;
+  }
+  
+  .modal-content::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.55 0.22 240);
+  }
+  
+  /* Performance-optimized container */
+  .container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 1rem;
+    max-width: 1200px;
+  }
+  
+  /* Menu hover effects - clean and simple */
+  nav a:hover,
+  nav button:hover {
+    color: oklch(0.65 0.18 220);
+    transform: scale(1.05);
+    transition: all 0.2s ease-in-out;
+  }
+  
+  /* Card hover effects */
+  .card:hover {
+    transform: scale(1.02) translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  /* Feature card hover */
+  .feature-card:hover {
+    transform: scale(1.03) translateY(-4px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  /* Pricing card hover */
+  .pricing-card:hover {
+    transform: scale(1.02) translateY(-4px);
+    box-shadow: 0 16px 32px rgba(37, 99, 235, 0.15);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  /* Icon hover effects */
+  .icon-hover:hover {
+    transform: scale(1.1);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  /* Button hover effects */
+  button:hover,
+  .button-hover:hover {
+    transform: scale(1.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  /* FAQ item hover - reduced scale for subtle effect */
+  .faq-item:hover {
+    background-color: oklch(0.96 0.02 240);
+    transform: translateY(-1px) scale(1.005);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  /* FAQ text hover - only affect text, not arrow icons - more subtle */
+  .faq-text:hover {
+    color: oklch(0.55 0.22 240);
+    transition: color 0.2s ease;
+    cursor: pointer;
+  }
+  
+  /* Remove default trigger hover underline and ensure icon stays neutral */
+  .faq-trigger:hover {
+    text-decoration: none;
+  }
+  
+  /* Ensure FAQ chevron icon doesn't change color on hover */
+  .faq-trigger:hover [data-lucide="chevron-down"],
+  .faq-trigger:hover svg,
+  .faq-trigger:hover .chevron-icon {
+    color: oklch(0.45 0.06 240); /* Keep muted-foreground color */
+    transition: none;
+  }
+  
+  /* General hover lift effect */
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  
+  /* Image and logo hover scale */
+  .hover-scale:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  
+  /* Essential animations only */
+  @keyframes float-gentle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  
+  .float-gentle {
+    animation: float-gentle 3s ease-in-out infinite;
+  }
+  
+  /* GPU acceleration for smooth animations */
+  .parallax-element,
+  .float-gentle,
+  .animate-spin,
+  .scroll-to-top {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Mobile performance optimizations */
+  @media (max-width: 768px) {
+    .parallax-element {
+      will-change: auto;
+      transform: none;
+    }
+    
+    .float-gentle {
+      animation-duration: 4s;
+      animation-timing-function: ease-in-out;
+    }
+    
+    /* Better touch performance */
+    input, textarea, button, select, a {
+      -webkit-user-select: auto;
+      -moz-user-select: auto;
+      -ms-user-select: auto;
+      user-select: auto;
+    }
+  }
+  
+  /* SEO-friendly content structures with unified scroll offset */
+  .seo-content {
+    scroll-margin-top: 80px;
+  }
+  
+  .seo-heading {
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    scroll-margin-top: 80px;
+  }
+  
+  .seo-heading.h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+  }
+  
+  @media (max-width: 768px) {
+    .seo-heading.h1 {
+      font-size: 2rem;
+    }
+  }
+  
+  .seo-heading.h2 {
+    font-size: 2rem;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 768px) {
+    .seo-heading.h2 {
+      font-size: 1.75rem;
+    }
+  }
+  
+  .seo-heading.h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  
+  @media (max-width: 768px) {
+    .seo-heading.h3 {
+      font-size: 1.25rem;
+    }
+  }
+  
+  .seo-text {
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+  
+  .seo-list {
+    margin: 1.5rem 0;
+    padding-left: 1.5rem;
+  }
+  
+  .seo-list-item {
+    margin: 0.5rem 0;
+    line-height: 1.6;
+  }
+  
+  /* Accessibility improvements */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  
+  /* Focus visible for better accessibility */
+  .focus-visible:focus-visible {
+    outline: 2px solid oklch(0.55 0.22 240);
+    outline-offset: 2px;
+  }
+  
+  /* Skip link for screen readers */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: oklch(0.15 0.08 240);
+    color: oklch(0.98 0.02 240);
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
+  }
+  
+  .skip-link:focus {
+    top: 6px;
+  }
+  
+  /* Enhanced responsive design */
+  @media (max-width: 768px) {
+    /* Zadarma widget positioning */
+    [id*="zcallback"], 
+    [id*="callback"],
+    .zadarma-widget {
+      bottom: 1.25rem;
+      right: 1rem;
+      z-index: 30;
+    }
+    
+    /* Scroll to top button proper positioning */
+    .scroll-to-top {
+      bottom: 5rem;
+      right: 1rem;
+      z-index: 40;
+    }
+    
+    /* Cookie consent positioning - ensure it doesn't overlap with widgets */
+    [data-cookie-consent] {
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 0.75rem;
+    }
+    
+    /* Adjust spacing when cookie banner is visible */
+    body:has([data-cookie-consent]) .scroll-to-top,
+    body:has([data-cookie-consent]) [id*="zcallback"],
+    body:has([data-cookie-consent]) [id*="callback"] {
+      bottom: 8rem; /* Move widgets up when cookie banner is visible */
+      transition: bottom 0.3s ease;
+    }
+    
+    /* Modal enhancements for mobile */
+    [data-state="open"] [id*="zcallback"],
+    [data-state="open"] [id*="callback"] {
+      z-index: 25;
+      display: none; /* Hide widgets when modal is open */
+    }
+    
+    /* Mobile navigation improvements */
+    .mobile-menu {
+      max-height: 70vh;
+      overflow-y: auto;
+      scroll-behavior: smooth;
+    }
+    
+    /* Prevent scroll issues on mobile when modal is open */
+    body:has([data-state="open"]) {
+      overflow: hidden;
+      position: fixed;
+      width: 100%;
+    }
+    
+    /* Touch performance enhancements */
+    * {
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      touch-action: manipulation;
+    }
+    
+    button, a, input, textarea, select {
+      touch-action: manipulation;
+    }
+    
+    /* Consistent scrolling on mobile */
+    * {
+      -webkit-overflow-scrolling: touch;
+    }
+    
+    /* Performance optimizations for mobile */
+    .parallax-element,
+    .float-gentle {
+      animation-duration: 4s;
+      will-change: auto;
+      transform: none;
+    }
+    
+    /* Reduce motion for better performance on lower-end devices */
+    .reduce-motion * {
+      animation-duration: 0.2s !important;
+      transition-duration: 0.2s !important;
+    }
+    
+    .reduce-motion .parallax-element,
+    .reduce-motion .float-gentle {
+      animation: none !important;
+      transform: none !important;
+    }
+    
+    /* Image optimization */
+    img {
+      image-rendering: optimizeQuality;
+      image-rendering: -webkit-optimize-contrast;
+    }
+  }
+  
+  /* Small mobile screens */
+  @media (max-width: 480px) {
+    .container {
+      padding: 0 0.75rem;
+    }
+    
+    .hero-section {
+      padding: 2.5rem 0;
+    }
+    
+    /* Typography for small screens */
+    .text-6xl { font-size: 2.25rem; }
+    .text-5xl { font-size: 2rem; }
+    .text-4xl { font-size: 1.875rem; }
+    .text-3xl { font-size: 1.625rem; }
+    .text-2xl { font-size: 1.375rem; }
+    
+    /* Modal adjustments for very small screens */
+    [data-radix-dialog-content] {
+      width: 92vw !important;
+      margin: 0.5rem !important;
+      border-radius: 0.5rem !important;
+    }
+    
+    /* Button adjustments */
+    button {
+      padding: 0.625rem 1rem;
+      min-height: 40px;
+    }
+    
+    /* Card adjustments */
+    .card, .feature-card, .pricing-card {
+      padding: 1rem;
+    }
+    
+    /* Modal for small screens with better mobile UX */
+    [data-radix-dialog-content] {
+      width: 95vw !important;
+      max-width: 340px !important;
+      padding: 0 !important;
+      margin: 0.75rem !important;
+      border-radius: 0.5rem !important;
+    }
+    
+    /* Enhanced form field styling for mobile */
+    input, textarea, select {
+      min-height: 44px !important;
+      padding: 0.75rem !important;
+      font-size: 16px !important; /* Prevents zoom on iOS */
+      border-radius: 0.375rem !important;
+    }
+    
+    /* Better button touch targets */
+    button {
+      min-height: 44px !important;
+      padding: 0.75rem 1.25rem !important;
+      font-size: 14px !important;
+      border-radius: 0.375rem !important;
+    }
+    
+    /* Improved label readability */
+    label {
+      font-size: 13px !important;
+      line-height: 1.4 !important;
+      font-weight: 500 !important;
+    }
+    
+    /* Better checkbox interaction - optimized size */
+    [role="checkbox"], 
+    input[type="checkbox"], 
+    .checkbox-root {
+      width: 16px !important;
+      height: 16px !important;
+      min-width: 16px !important;
+      flex-shrink: 0 !important;
+    }
+    
+    /* Checkbox label spacing optimization */
+    .checkbox-label {
+      font-size: 12px !important;
+      line-height: 1.3 !important;
+      margin-left: 0.5rem !important;
+    }
+    
+    /* Privacy agreement section mobile optimization */
+    .privacy-agreement {
+      padding: 0.75rem !important;
+      gap: 0.5rem !important;
+    }
+    
+    .privacy-text {
+      font-size: 11px !important;
+      line-height: 1.4 !important;
+      text-align: left !important;
+    }
+    
+    /* Widget positioning */
+    .scroll-to-top {
+      width: 2.25rem;
+      height: 2.25rem;
+      bottom: 4.375rem;
+      right: 0.75rem;
+    }
+    
+    /* Spacing adjustments with better form UX */
+    .grid {
+      gap: 1rem;
+    }
+    
+    section {
+      padding: 1.875rem 0;
+    }
+    
+    /* Focus styles for better accessibility on mobile */
+    input:focus, textarea:focus, select:focus, button:focus {
+      outline: 2px solid oklch(0.55 0.22 240) !important;
+      outline-offset: 2px !important;
+      border-color: oklch(0.55 0.22 240) !important;
+    }
+    
+    /* Enhanced form validation styles */
+    input[aria-invalid="true"], textarea[aria-invalid="true"] {
+      border-color: oklch(0.68 0.22 15) !important;
+      box-shadow: 0 0 0 1px oklch(0.68 0.22 15) !important;
+    }
+    
+    /* Better modal scrolling */
+    .modal-content {
+      scrollbar-width: thin;
+      scrollbar-color: oklch(0.65 0.18 220) transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+  
+  /* Tablet responsive design */
+  @media (min-width: 769px) and (max-width: 1024px) {
+    .container {
+      max-width: 720px;
+      padding: 0 2rem;
+    }
+    
+    .hero-section {
+      padding: 5rem 0;
+    }
+    
+    .scroll-to-top {
+      bottom: 2rem;
+      right: 2rem;
+    }
+    
+    .grid-cols-3 {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    /* Typography for tablets */
+    .text-6xl { font-size: 3.5rem; }
+    .text-5xl { font-size: 3rem; }
+    .text-4xl { font-size: 2.5rem; }
+    .text-3xl { font-size: 2rem; }
+  }
+}
+
+:root {
+  /* Blue-white-sky blue color scheme */
+  --background: oklch(0.98 0.02 240);
+  --foreground: oklch(0.15 0.08 240);
+
+  --card: oklch(0.96 0.02 240);
+  --card-foreground: oklch(0.15 0.08 240);
+  
+  --popover: oklch(0.98 0.02 240);
+  --popover-foreground: oklch(0.15 0.08 240);
+
+  --primary: oklch(0.55 0.22 240);
+  --primary-foreground: oklch(0.98 0.02 240);
+  
+  --secondary: oklch(0.92 0.04 240);
+  --secondary-foreground: oklch(0.25 0.08 240);
+  
+  --muted: oklch(0.94 0.03 240);
+  --muted-foreground: oklch(0.45 0.06 240);
+  
+  --accent: oklch(0.65 0.18 220);
+  --accent-foreground: oklch(0.15 0.08 240);
+  
+  --destructive: oklch(0.68 0.22 15);
+  --destructive-foreground: oklch(0.98 0.02 240);
+
+  --border: oklch(0.88 0.04 240);
+  --input: oklch(0.88 0.04 240);
+  --ring: oklch(0.55 0.22 240);
+
+  --radius: 0.5rem;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 3);
+  --radius-full: 9999px;
+}

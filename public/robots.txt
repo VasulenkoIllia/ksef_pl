@@ -1,0 +1,67 @@
+# Robots.txt for Driver POSNET Landing Page
+# https://posnet.modulsoft.eu
+
+User-agent: *
+Allow: /
+
+# XML Sitemap
+Sitemap: https://posnet.modulsoft.eu/sitemap.xml
+
+# High-traffic crawlers - welcome
+User-agent: Googlebot
+Crawl-delay: 1
+Allow: /
+
+User-agent: Bingbot
+Crawl-delay: 1
+Allow: /
+
+User-agent: Slurp
+Crawl-delay: 2
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: facebookexternalhit
+Allow: /
+
+User-agent: Twitterbot
+Allow: /
+
+# SEO-friendly paths
+Allow: /
+Allow: /contacts
+Allow: /privacy
+Allow: /*.css
+Allow: /*.js
+Allow: /*.webp
+Allow: /*.png
+Allow: /*.svg
+Allow: /*.jpg
+Allow: /*.jpeg
+
+# Block non-essential crawlers that might affect performance
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: dotbot
+Disallow: /
+
+User-agent: AhrefsBot
+Crawl-delay: 10
+Allow: /
+
+# Block unwanted paths
+Disallow: /api/
+Disallow: /admin/
+Disallow: /*.json$
+Disallow: /node_modules/
+Disallow: /src/
+Disallow: /.git/
+
+# Allow important schema files
+Allow: /site.webmanifest
+Allow: /sitemap.xml
+Allow: /favicon.ico
+Allow: /favicon.svg

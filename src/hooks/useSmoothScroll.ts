@@ -1,0 +1,46 @@
+import { useEffect } from 'react'
+import { smoothScrollToElement, smoothScrollToTop } from '@/lib/smoothScroll'
+
+interface SmoothScrollOptions {
+  offset?: number
+}
+
+export function useSmoothScroll(options: SmoothScrollOptions = {}) {
+  const { offset = 80 } = options
+
+  useEffect(() => {
+    const handleAnchorClick = (event: MouseEvent) => {
+      const anchor = event.currentTarget as HTMLAnchorElement | null
+      if (!anchor) return
+
+      const href = anchor.getAttribute('href')
+      
+      if (href && href.startsWith('#')) {
+        event.preventDefault()
+        
+        const targetId = href.substring(1)
+        
+        // Handle home link specially
+        if (targetId === '' || targetId === 'home') {
+          smoothScrollToTop()
+          return
+        }
+        
+        // Use utility function for element scroll
+        smoothScrollToElement(targetId, offset)
+      }
+    }
+
+    // Add event listeners to all anchor links
+    const anchorLinks = document.querySelectorAll('a[href^="#"]')
+    anchorLinks.forEach(link => {
+      link.addEventListener('click', handleAnchorClick)
+    })
+
+    return () => {
+      anchorLinks.forEach(link => {
+        link.removeEventListener('click', handleAnchorClick)
+      })
+    }
+  }, [offset])
+}
